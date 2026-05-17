@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brilliant Language Translator | Kinyarwanda ↔ English</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-globe"></i>
+                <h1>Brilliant Translator</h1>
+            </div>
+            <p class="tagline">Kinyarwanda ↔ English & More</p>
+        </header>
+
+        <main class="translator-container">
+            <div class="language-selector">
+                <div class="select-group">
+                    <label for="sourceLang">From</label>
+                    <select id="sourceLang">
+                        <option value="auto">Auto-detect</option>
+                        {% for code, name in languages.items() %}
+                        <option value="{{ code }}">{{ name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button class="swap-btn" id="swapBtn" title="Swap languages">
+                    <i class="fas fa-exchange-alt"></i>
+                </button>
+
+                <div class="select-group">
+                    <label for="targetLang">To</label>
+                    <select id="targetLang">
+                        {% for code, name in languages.items() %}
+                        <option value="{{ code }}" {% if code == 'rw' %}selected{% endif %}>{{ name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="translation-panels">
+                <div class="panel input-panel">
+                    <div class="panel-header">
+                        <span class="lang-label" id="sourceLangLabel">English</span>
+                        <div class="header-actions">
+                            <button class="speak-btn" id="speakSourceBtn" title="Speak source text">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <button class="clear-btn" id="clearSource" title="Clear text">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <textarea 
+                        id="sourceText" 
+                        placeholder="Enter text to translate..."
+                        spellcheck="false"
+                    ></textarea>
+                    <div class="char-count">
+                        <span id="charCount">0</span> characters
+                    </div>
+                </div>
+
+                <div class="panel output-panel">
+                    <div class="panel-header">
+                        <span class="lang-label" id="targetLangLabel">Kinyarwanda</span>
+                        <div class="header-actions">
+                            <button class="speak-btn" id="speakTargetBtn" title="Speak translation">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <button class="copy-btn" id="copyBtn" title="Copy to clipboard">
+                                <i class="fas fa-copy"></i>
+                                <span class="copy-text">Copy</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="output-area" id="outputText" placeholder="Translation will appear here..."></div>
+                </div>
+            </div>
+
+            <div class="loading-indicator" id="loadingIndicator">
+                <div class="spinner"></div>
+                <span>Translating...</span>
+            </div>
+
+            <div class="error-message" id="errorMessage">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="errorText"></span>
+                <button class="close-error" id="closeError">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by <a href="https://libretranslate.com" target="_blank">LibreTranslate</a> • Free & Open Source</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
